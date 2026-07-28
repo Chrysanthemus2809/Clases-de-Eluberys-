@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clases de Nivelación Escolar - Profe Eluberys</title>
+    
+    <style>
+        /* 1. VARIABLES DE COLOR Y ESTILOS BASE */
+        :root {
+            --color-primario: #1a365d; 
+            --color-secundario: #f0f4f8; 
+            --color-texto: #2d3748; 
+            --color-acento: #e2e8f0; 
+            --color-whatsapp: #25D366; 
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-secundario);
+            background-image: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+            color: var(--color-texto);
+            line-height: 1.6;
+        }
+
+        /* 2. ESTILOS DEL ENCABEZADO */
+        .hero {
+            background-color: var(--color-primario);
+            background-image: linear-gradient(rgba(26, 54, 93, 0.85), rgba(26, 54, 93, 0.5)), url('fondo.png');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 4rem 1.5rem; 
+            border-bottom-left-radius: 30px; 
+            border-bottom-right-radius: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .hero h1 { margin: 0 0 15px 0; font-size: 1.8rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .hero p { font-size: 1.05rem; margin: 0 0 12px 0; opacity: 0.95; text-align: justify; }
+        .hero .frase-objetivo { font-size: 1.2rem; margin-top: 20px; color: #fff; text-align: center; text-shadow: 1px 1px 3px rgba(0,0,0,0.8); }
+
+        /* 3. ESTILOS DEL PENSUM Y MENÚS DESPLEGABLES */
+        .contenedor { padding: 2rem 1.5rem; max-width: 800px; margin: auto; }
+        h2.titulo-seccion { text-align: center; color: var(--color-primario); margin-bottom: 1.5rem; }
+        
+        details { background: white; border-radius: 10px; margin-bottom: 1rem; box-shadow: 0 4px 6px rgba(0,0,0,0.05); overflow: hidden; border: 1px solid #cbd5e0; }
+        summary { padding: 1rem 1.5rem; font-weight: bold; font-size: 1.1rem; color: var(--color-primario); cursor: pointer; background-color: white; list-style: none; display: flex; justify-content: space-between; align-items: center; transition: background-color 0.3s; }
+        summary:hover { background-color: var(--color-acento); }
+        summary::after { content: '+'; font-size: 1.5rem; color: var(--color-primario); }
+        details[open] summary::after { content: '-'; }
+
+        .contenido-pensum { padding: 1rem 1.5rem; border-top: 1px solid var(--color-acento); }
+        .contenido-pensum ul { margin: 0; padding-left: 1.2rem; }
+        .contenido-pensum li { margin-bottom: 8px; font-size: 0.95rem; }
+
+        .imagen-tema {
+            width: 100%; 
+            height: 160px; 
+            object-fit: cover; 
+            border-radius: 8px; 
+            margin-bottom: 15px; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
+        }
+
+        /* 4. ESTILOS DEL PIE DE PÁGINA Y CONTENEDOR DE CONTACTO */
+        .contacto { text-align: center; padding: 2rem 1.5rem 3rem 1.5rem; }
+        
+        .contenedor-contacto {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .btn-whatsapp { display: inline-block; background-color: var(--color-whatsapp); color: white; text-decoration: none; font-weight: bold; font-size: 1.1rem; padding: 15px 30px; border-radius: 50px; box-shadow: 0 4px 10px rgba(37, 211, 102, 0.4); transition: transform 0.2s; }
+        .btn-whatsapp:active { transform: scale(0.95); }
+
+        /* Estilo para la imagen miniatura en círculo al lado del botón */
+        .avatar-profe {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--color-primario);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <h1>Clases Especializadas de Nivelación Escolar y Secundaria</h1>
+        <p>Desarrollar habilidades matemáticas desde temprana edad favorece el desarrollo cognitivo, pensamiento crítico, resolución de problemas en su vida diaria y el razonamiento lógico y abstracto, lo que sienta las bases para el aprendizaje futuro.</p>
+        <p>Los niños que tienen una buena comprensión de las matemáticas están mejor preparados para desarrollar sus propias habilidades. Mi método se adapta a cada niño o joven según su capacidad.</p>
+        <p class="frase-objetivo"><strong>Mi lema: "Si la entiendes, empiezas a amarla"</strong></p>
+    </header>
+
+    <main class="contenedor">
+        <h2 class="titulo-seccion">Pensum de Estudios</h2>
+        
+        <!-- Nivelación Básica -->
+        <details>
+            <summary>Nivelación Básica (5to y 6to Grado)</summary>
+            <div class="contenido-pensum">
+                <img src="5-6.png" alt="Operaciones básicas" class="imagen-tema">
+                <ul>
+                    <li>Operaciones Básicas (Suma, Resta, Multiplicación, División).</li>
+                    <li>Operaciones básicas con decimales.</li>
+                    <li>Multiplicación y División por la unidad seguida de ceros.</li>
+                    <li>Notación Científica y Potenciación.</li>
+                    <li>Iniciación a las Ecuaciones de primer grado.</li>
+                    <li>Relación menor que y mayor que.</li>
+                    <li>Iniciación de Suma y Resta con números negativos.</li>
+                </ul>
+            </div>
+        </details>
+
+        <!-- 1er Año -->
+        <details>
+            <summary>Matemáticas - 1er Año</summary>
+            <div class="contenido-pensum">
+                <img src="1ro.png" alt="Geometría y cálculo de áreas" class="imagen-tema">
+                <ul>
+                    <li>Ecuaciones con Números Naturales.</li>
+                    <li>Operaciones básicas en Z (números positivos y negativos enteros).</li>
+                    <li>Potenciación en Z y M.C.M.</li>
+                    <li>Ubicación de puntos: Recta numérica y Plano Cartesiano.</li>
+                    <li>Eliminación de Signos de agrupación y Operaciones Combinadas.</li>
+                    <li>Operaciones con números Racionales (Q).</li>
+                    <li>Cálculos de área y transformación de medidas.</li>
+                </ul>
+            </div>
+        </details>
+
+        <!-- 2do Año -->
+        <details>
+            <summary>Matemáticas - 2do Año</summary>
+            <div class="contenido-pensum">
+                <img src="2do.png" alt="Plano cartesiano y funciones" class="imagen-tema">
+                <ul>
+                    <li>Operaciones combinadas con Potenciación en Z.</li>
+                    <li>Ecuaciones y Potenciación en Q.</li>
+                    <li>Funciones (numérica, afín, biyectiva, inyectiva, sobreyectiva).</li>
+                    <li>Polinomios: Suma, Resta, Multiplicación y División.</li>
+                    <li>Productos Notables y Factorización.</li>
+                    <li>Representación de funciones afines en el Plano Cartesiano.</li>
+                </ul>
+            </div>
+        </details>
+
+        <!-- 3er Año -->
+        <details>
+            <summary>Matemáticas - 3er Año</summary>
+            <div class="contenido-pensum">
+                <img src="3ro.png" alt="Ecuaciones y teoremas" class="imagen-tema">
+                <ul>
+                    <li>Operaciones con números Reales (R).</li>
+                    <li>Operaciones con números Irracionales y Racionalización.</li>
+                    <li>Ecuaciones con Radicales e Inecuaciones.</li>
+                    <li>Distancia entre 2 puntos, Función Real y Función Cuadrática.</li>
+                    <li>Teorema de Pitágoras y Teorema de Thales.</li>
+                    <li>Métodos de Resolución de Sistemas de Ecuaciones.</li>
+                </ul>
+            </div>
+        </details>
+
+        <!-- 4to Año -->
+        <details>
+            <summary>Matemáticas - 4to Año</summary>
+            <div class="contenido-pensum">
+                <img src="4to.png" alt="Trigonometría y funciones logarítmicas" class="imagen-tema">
+                <ul>
+                    <li>Función Exponencial y Función Logarítmica.</li>
+                    <li>Ecuaciones Exponenciales y Logarítmicas.</li>
+                    <li>Trigonometría (Seno, Coseno, Tangente).</li>
+                    <li>Razones Trigonométricas y Razones Trigonométricas Inversas.</li>
+                    <li>Operaciones con números Imaginarios Puros.</li>
+                    <li>Potencia en i.</li>
+                </ul>
+            </div>
+        </details>
+
+    </main>
+
+    <footer class="contacto">
+        <p>¿Listo para comenzar a aprender?</p>
+        <div class="contenedor-contacto">
+            <!-- Botón de WhatsApp -->
+            <a href="https://wa.me/584121460607?text=Hola%20Profe%20Eluberys,%20vengo%20de%20la%20página%20web%20y%20quisiera%20información%20sobre%20las%20clases%20de%20nivelación%20de%20matemáticas." class="btn-whatsapp" target="_blank" rel="noopener noreferrer">
+                Enviar mensaje al WhatsApp
+            </a>
+            <!-- Imagen en miniatura circular al lado del botón -->
+            <img src="elu.jpg" alt="Profe Eluberys" class="avatar-profe">
+        </div>
+    </footer>
+
+</body>
+</html>
